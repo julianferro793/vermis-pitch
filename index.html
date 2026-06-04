@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE WAYFARER — A Vermis Film</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --ink:#c4c0a8;
+  --ink-dim:#6e6a54;
+  --ink-faint:#3a3829;
+  --bg:#0a0a07;
+  --bg-card:#100f0b;
+  --blood:#7a2a1e;
+  --bone:#d8d3b8;
+  --sick:#5a6e3a;
+  --sick-bright:#8fa455;
+}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Share Tech Mono',monospace;
+  font-size:15px;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+/* grain */
+body::before{
+  content:'';position:fixed;inset:0;z-index:100;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;
+}
+/* vignette */
+body::after{
+  content:'';position:fixed;inset:0;z-index:99;pointer-events:none;
+  background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,0.85) 100%);
+}
+
+.frame{max-width:880px;margin:0 auto;padding:0 32px;}
+
+/* ornamental rule */
+.rule{
+  display:flex;align-items:center;gap:12px;
+  color:var(--ink-faint);font-size:12px;letter-spacing:0.3em;
+  margin:0 auto;width:100%;justify-content:center;
+}
+.rule::before,.rule::after{
+  content:'';height:1px;background:var(--ink-faint);flex:1;
+}
+
+/* COVER */
+#cover{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:80px 32px;position:relative;
+}
+.cover-meta{
+  font-size:12px;letter-spacing:0.3em;color:var(--ink-dim);
+  margin-bottom:50px;text-transform:uppercase;
+}
+.cover-glyph{margin-bottom:40px;}
+.cover-title{
+  font-family:'VT323',monospace;
+  font-size:clamp(64px,11vw,150px);
+  line-height:0.82;color:var(--bone);
+  letter-spacing:0.02em;margin-bottom:24px;
+  text-shadow:0 0 30px rgba(216,211,184,0.15);
+}
+.cover-sub{
+  font-size:13px;letter-spacing:0.35em;color:var(--sick-bright);
+  text-transform:uppercase;margin-bottom:60px;
+}
+.cover-question{
+  font-family:'VT323',monospace;
+  font-size:clamp(24px,3vw,34px);
+  color:var(--ink-dim);font-style:italic;
+}
+.scroll-hint{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  font-size:11px;letter-spacing:0.25em;color:var(--ink-faint);
+  animation:pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:0.3}50%{opacity:0.9}}
+
+/* SECTIONS */
+section.chapter{padding:100px 0;}
+.chapter-num{
+  font-size:12px;letter-spacing:0.3em;color:var(--blood);
+  margin-bottom:8px;text-transform:uppercase;
+}
+.chapter-title{
+  font-family:'VT323',monospace;
+  font-size:clamp(40px,6vw,68px);
+  color:var(--bone);line-height:1;margin-bottom:40px;
+}
+.body-text{
+  font-size:16px;color:var(--ink);line-height:1.95;
+  max-width:660px;
+}
+.body-text+.body-text{margin-top:22px;}
+.body-text span{color:var(--sick-bright);}
+.body-text em{color:var(--bone);font-style:italic;}
+
+/* ENTRY blocks (guide-style) */
+.entry{
+  border:1px solid var(--ink-faint);
+  background:var(--bg-card);
+  padding:28px 30px;margin-top:18px;
+}
+.entry-label{
+  font-size:11px;letter-spacing:0.25em;color:var(--blood);
+  text-transform:uppercase;margin-bottom:10px;
+}
+.entry-name{
+  font-family:'VT323',monospace;font-size:30px;
+  color:var(--bone);margin-bottom:12px;
+}
+.entry-desc{font-size:14px;color:var(--ink-dim);line-height:1.85;}
+.entry-desc span{color:var(--sick-bright);}
+
+/* the beats (story) */
+.beat{
+  display:grid;grid-template-columns:64px 1fr;
+  gap:24px;padding:24px 0;
+  border-bottom:1px solid var(--ink-faint);
+}
+.beat:last-child{border-bottom:none;}
+.beat-num{
+  font-family:'VT323',monospace;font-size:36px;
+  color:var(--ink-faint);line-height:1;
+}
+.beat-body{}
+.beat-title{
+  font-family:'VT323',monospace;font-size:24px;
+  color:var(--bone);margin-bottom:6px;
+}
+.beat-text{font-size:14px;color:var(--ink-dim);line-height:1.8;}
+
+/* approach cards */
+.approach-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:20px;
+}
+.approach-card{
+  border:1px solid var(--ink-faint);background:var(--bg-card);
+  padding:28px 26px;
+}
+.approach-label{font-size:11px;letter-spacing:0.22em;color:var(--blood);text-transform:uppercase;margin-bottom:12px;}
+.approach-title{font-family:'VT323',monospace;font-size:26px;color:var(--bone);margin-bottom:12px;}
+.approach-body{font-size:14px;color:var(--ink-dim);line-height:1.85;}
+.approach-body span{color:var(--sick-bright);}
+
+/* team */
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:20px;}
+.team-card{border:1px solid var(--ink-faint);background:var(--bg-card);padding:28px 24px;}
+.team-role{font-size:10px;letter-spacing:0.22em;color:var(--blood);text-transform:uppercase;margin-bottom:8px;}
+.team-name{font-family:'VT323',monospace;font-size:28px;color:var(--bone);line-height:1;margin-bottom:10px;}
+.team-bio{font-size:13px;color:var(--ink-dim);line-height:1.8;}
+
+/* close */
+#close{padding:120px 0;text-align:center;}
+.close-q{
+  font-family:'VT323',monospace;
+  font-size:clamp(36px,5vw,60px);
+  color:var(--bone);line-height:1.2;margin-bottom:40px;
+}
+.close-q span{color:var(--sick-bright);}
+.close-body{max-width:560px;margin:0 auto 44px;font-size:15px;color:var(--ink-dim);line-height:2;}
+.close-contact{font-size:13px;letter-spacing:0.15em;color:var(--ink-dim);line-height:2.2;}
+.close-contact a{color:var(--sick-bright);text-decoration:none;}
+
+/* SVG creature styling */
+.creature-svg{display:block;margin:0 auto;}
+
+.fi{opacity:0;transform:translateY(20px);transition:opacity 0.8s ease,transform 0.8s ease;}
+.fi.v{opacity:1;transform:none;}
+
+@media(max-width:700px){
+  .approach-grid{grid-template-columns:1fr;}
+  .team-grid{grid-template-columns:1fr;}
+  .frame{padding:0 22px;}
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section id="cover">
+  <div class="cover-meta fi">A proposal for a film · private · for Plastiboo</div>
+
+  <div class="cover-glyph fi">
+    <svg class="creature-svg" width="90" height="90" viewBox="0 0 90 90" fill="none">
+      <circle cx="45" cy="45" r="40" stroke="#6e6a54" stroke-width="1"/>
+      <circle cx="45" cy="45" r="30" stroke="#3a3829" stroke-width="1"/>
+      <path d="M45 18 L45 72 M18 45 L72 45" stroke="#3a3829" stroke-width="1"/>
+      <circle cx="45" cy="45" r="9" fill="#7a2a1e"/>
+      <circle cx="45" cy="45" r="4" fill="#0a0a07"/>
+    </svg>
+  </div>
+
+  <h1 class="cover-title fi">THE<br>WAYFARER</h1>
+  <div class="cover-sub fi">A short film about the player · set in the world of Vermis</div>
+  <div class="cover-question fi">"Which flesh is your flesh?"</div>
+
+  <div class="scroll-hint">↓ DESCEND</div>
+</section>
+
+<!-- CH I -->
+<section class="chapter">
+  <div class="frame">
+    <div class="rule fi">✦</div>
+    <div style="height:50px"></div>
+    <div class="chapter-num fi">I · The Premise</div>
+    <h2 class="chapter-title fi">A guide to a film<br>that doesn't exist yet.</h2>
+    <p class="body-text fi">Vermis works because it never shows you the game. It hands you the manual and lets the dread of the unplayed thing fill every gap. I've read it more times than I can count, and what stays with me isn't any single creature. It's the feeling of being somewhere ancient and wrong, holding a guide to rules I'm not allowed to fully understand.</p>
+    <p class="body-text fi">That feeling is rare, and it's almost never been captured on film. <span>This is a proposal to capture it.</span> Not an adaptation. Not a trailer for a game that isn't real. A short film built around the one presence the book never shows you — the player. The figure who gazes into the well, chooses which flesh to wear, and descends into a world that was already old when they arrived.</p>
+  </div>
+</section>
+
+<!-- CH II — THE FIGURE -->
+<section class="chapter">
+  <div class="frame">
+    <div class="rule fi">✦</div>
+    <div style="height:50px"></div>
+    <div class="chapter-num fi">II · The Player</div>
+    <h2 class="chapter-title fi">The figure who holds<br>the guide.</h2>
+    <p class="body-text fi">The heart of Vermis is the player. Not a character so much as a presence — the one who moves through the lost dungeons and forbidden woods, who decides which flesh to wear, who reads the guide and obeys it. The book never shows them. That absence is the most cinematic thing about it.</p>
+    <p class="body-text fi">The film centers on that figure. <span>Not to name them or explain them, but to follow them.</span> A film built around the player is a film about the strange, quiet horror of moving through a world that was already old when you arrived, holding rules you don't fully understand, making choices whose weight you can't measure until they're already made.</p>
+    <p class="body-text fi">My instinct for the most interesting version of that player is what I'd call the Wayfarer — an interpretation, not a character from the book. A pilgrim figure who lets us feel the descent the way the guide makes you feel it.</p>
+
+    <div class="entry fi">
+      <div class="entry-label">The Player · An Interpretation</div>
+      <div class="entry-name">THE WAYFARER</div>
+      <div class="entry-desc">A reading of the implied player as a pilgrim with no origin, wrapped in cloth gone grey with travel. They move forward because forward is the only direction the world allows. Each death returns them to the threshold, slightly changed, slightly less themselves. <span>The question Vermis asks of every player becomes the spine of the film: which flesh is your flesh, and how much of it remains by the end.</span> Entirely open to your hand — this is one possible shape, not a fixed one.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CH III — WHAT THEY MEET -->
+<section class="chapter">
+  <div class="frame">
+    <div class="rule fi">✦</div>
+    <div style="height:50px"></div>
+    <div class="chapter-num fi">III · What They Meet</div>
+    <h2 class="chapter-title fi">The descent.</h2>
+    <p class="body-text fi">The film is a single descent through the world of Vermis, told in encounters. Each one is a creature, a choice, and a cost. The structure mirrors the book — fragments of a journey, lore implied rather than explained, the audience left to fill the dark with their own dread.</p>
+
+    <div class="beat fi">
+      <div class="beat-num">01</div>
+      <div class="beat-body">
+        <div class="beat-title">The Threshold</div>
+        <div class="beat-text">The Wayfarer arrives at the edge of the forbidden woods with no memory of the road behind them. A lonely knight sits at the gate, already dead, still waiting. The first lesson: the world remembers you even when you don't remember it.</div>
+      </div>
+    </div>
+
+    <div class="beat fi">
+      <div class="beat-num">02</div>
+      <div class="beat-body">
+        <div class="beat-title">The Offering</div>
+        <div class="beat-text">Deep in the woods, something asks for a piece of the Wayfarer in exchange for passage. Flesh, memory, or name. Whatever is given does not grow back. The first real choice, and the first real loss.</div>
+      </div>
+    </div>
+
+    <div class="beat fi">
+      <div class="beat-num">03</div>
+      <div class="beat-body">
+        <div class="beat-title">The Lost Dungeon</div>
+        <div class="beat-text">Below the woods, a dungeon that rearranges itself around the Wayfarer's choices. The deeper they go, the more the architecture begins to resemble them. The horror is recognition.</div>
+      </div>
+    </div>
+
+    <div class="beat fi">
+      <div class="beat-num">04</div>
+      <div class="beat-body">
+        <div class="beat-title">The Mirror Flesh</div>
+        <div class="beat-text">At the bottom, the Wayfarer meets something wearing their face, or what's left of it. The book's question made literal. Which flesh is your flesh? The film ends the way the guide does — without answering, leaving the player to descend again.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CH IV — HOW IT LOOKS -->
+<section class="chapter">
+  <div class="frame">
+    <div class="rule fi">✦</div>
+    <div style="height:50px"></div>
+    <div class="chapter-num fi">IV · How It Looks</div>
+    <h2 class="chapter-title fi">Practical, then digital.</h2>
+    <p class="body-text fi">Vermis lives or dies on whether the creatures feel real, present, and physically wrong. My background is in VFX, but the instinct here is to build as much as possible practically first — suits, prosthetics, real performers — and use digital work only to push past what a body can do. That balance is what keeps it honest rather than decorative.</p>
+
+    <div class="approach-grid">
+      <div class="approach-card fi">
+        <div class="approach-label">Practical First</div>
+        <div class="approach-title">In-Camera Dread</div>
+        <div class="approach-body">A creature performer on set, in a real environment, casting real shadows. <span>We have a creature performer from Frankenstein on the team.</span> The texture of the books comes from things that feel handmade and ancient. We start there.</div>
+      </div>
+      <div class="approach-card fi">
+        <div class="approach-label">Digital Where It Counts</div>
+        <div class="approach-title">The Impossible Parts</div>
+        <div class="approach-body">VFX used surgically — the proportions that shouldn't exist, the architecture that moves, the grain and decay that makes it feel like a memory of a game you never played. <span>Never to replace the real, only to extend it.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CH V — TEAM -->
+<section class="chapter">
+  <div class="frame">
+    <div class="rule fi">✦</div>
+    <div style="height:50px"></div>
+    <div class="chapter-num fi">V · The Party</div>
+    <h2 class="chapter-title fi">Who's carrying this.</h2>
+    <div class="team-grid">
+      <div class="team-card fi">
+        <div class="team-role">Director · VFX</div>
+        <div class="team-name">Julian Ferro</div>
+        <div class="team-bio">Director and VFX supervisor based in Toronto. Runs a VFX company with experience across 3D worlds, creature work, and complex visual environments. Drawn to folklore, dread, and worlds with their own closed logic.</div>
+      </div>
+      <div class="team-card fi">
+        <div class="team-role">Cinematographer</div>
+        <div class="team-name">Matt Bendo</div>
+        <div class="team-bio">CSC, AIC. Seven-time CSC Award nominee with three wins for Best Cinematography. Feature and commercial credits across narrative and branded work. One of Canada's most decorated DPs.</div>
+      </div>
+      <div class="team-card fi">
+        <div class="team-role">Producer</div>
+        <div class="team-name">Nason Markwell</div>
+        <div class="team-bio">Producer at Ambition Studios, one of Toronto's most trusted production houses. A track record of bringing ambitious work in clean and making it look bigger than its budget.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CH VI — STRATEGY -->
+<section class="chapter">
+  <div class="frame">
+    <div class="rule fi">✦</div>
+    <div style="height:50px"></div>
+    <div class="chapter-num fi">VI · Why a Short</div>
+    <h2 class="chapter-title fi">The long game.</h2>
+    <p class="body-text fi">A short film is the right first step for a reason. Made well, it travels — festivals, online, the kind of attention that builds real momentum around a world. It proves the tone, the look, and the audience appetite without asking anyone to bet everything up front.</p>
+    <p class="body-text fi"><span>Vermis already has the audience.</span> A short that does it justice becomes proof that the world works on screen, and that's the foundation a larger conversation is built on. I'd rather build it patiently and properly, with you, than rush it.</p>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section id="close">
+  <div class="frame">
+    <div class="rule fi">✦</div>
+    <div style="height:50px"></div>
+    <div class="close-q fi">Which flesh<br>is <span>your</span> flesh?</div>
+    <div class="close-body fi">This is just a beginning, a way of showing you how seriously I take the world you built. Everything here is open to your hand. It's your world. I'd just love to help bring a piece of it into the light.</div>
+    <div class="close-contact fi">
+      JULIAN FERRO · DIRECTOR<br>
+      <a href="mailto:ferro@julianferro.com">ferro@julianferro.com</a><br>
+      <a href="https://julianferro.com">julianferro.com</a>
+    </div>
+    <div style="height:40px"></div>
+    <div class="rule fi">✦ ✦ ✦</div>
+  </div>
+</section>
+
+<script>
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('v'); });
+},{threshold:0.12});
+document.querySelectorAll('.fi').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
